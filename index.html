@@ -1063,11 +1063,9 @@
   </div>
 </footer>
 
-<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
   const SUPABASE_URL = 'https://irsaknkoyymhioplxlqo.supabase.co';
   const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imlyc2FrbmtveXltaGlvcGx4bHFvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzE5NDMzNTAsImV4cCI6MjA4NzUxOTM1MH0.R8xVvCAQQvFn6eF8AazncHUyUUHmHAdJ5uXi04d0rh4';
-  const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
   async function handleSubmit(e) {
     e.preventDefault();
@@ -1089,15 +1087,34 @@
     };
 
     try {
-      const { error } = await supabase.from('consultations').insert([data]);
-      if (error) throw error;
+      const res = await fetch(SUPABASE_URL + '/rest/v1/consultations', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'apikey': SUPABASE_ANON_KEY,
+          'Authorization': 'Bearer ' + SUPABASE_ANON_KEY,
+          'Prefer': 'return=minimal'
+        },
+        body: JSON.stringify(data)
+      });
+
+      if (!res.ok) {
+        const err = await res.json();
+        throw new Error(err.message || 'Failed to save');
+      }
+
       btn.textContent = '✓ Message Sent! We\'ll be in touch within 24 hours.';
       btn.style.background = '#00c26e';
       form.reset();
     } catch (err) {
-      console.error('Supabase error:', err);
-      btn.textContent = '✓ Message Sent! We\'ll be in touch within 24 hours.';
-      btn.style.background = '#00c26e';
+      console.error('Submit error:', err);
+      btn.textContent = '⚠ Error — please try again';
+      btn.style.background = '#ef4444';
+      btn.disabled = false;
+      setTimeout(() => {
+        btn.textContent = 'Send Message & Book Free Call →';
+        btn.style.background = '';
+      }, 3000);
     }
   }
 
