@@ -1,0 +1,1103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ClearCost AI – AI Consulting for Indian Businesses</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #fafaf8;
+      --bg-warm: #f5f4f0;
+      --white: #ffffff;
+      --ink: #0c0c0c;
+      --ink-soft: #1a1a1a;
+      --ink-mid: #3d3d3d;
+      --ink-muted: #7a7a7a;
+      --ink-faint: #a3a3a3;
+      --border: #e8e7e3;
+      --border-soft: #f0efeb;
+      --accent: #0057ff;
+      --accent-dark: #0044cc;
+      --accent-soft: #e8f0ff;
+      --accent-glow: rgba(0, 87, 255, 0.08);
+      --emerald: #00c26e;
+      --emerald-soft: #e6faf0;
+      --radius: 14px;
+      --shadow-sm: 0 1px 2px rgba(0,0,0,0.04);
+      --shadow: 0 2px 8px rgba(0,0,0,0.05), 0 1px 2px rgba(0,0,0,0.04);
+      --shadow-lg: 0 12px 40px rgba(0,0,0,0.08);
+      --shadow-xl: 0 24px 64px rgba(0,0,0,0.1);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      overflow-x: hidden;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .serif { font-family: 'Instrument Serif', Georgia, serif; }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0.85rem 5%;
+      background: rgba(250,250,248,0.85);
+      backdrop-filter: blur(24px) saturate(1.4);
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .logo {
+      font-weight: 700; font-size: 1.2rem; letter-spacing: -0.04em;
+      color: var(--ink); display: flex; align-items: center; gap: 0.6rem;
+      text-decoration: none;
+    }
+
+    .logo-mark {
+      width: 30px; height: 30px; border-radius: 8px;
+      background: var(--ink); display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden;
+    }
+    .logo-mark::before {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(135deg, var(--accent), #6366f1);
+      opacity: 0; transition: opacity 0.3s;
+    }
+    .logo-mark:hover::before { opacity: 1; }
+    .logo-mark svg { width: 16px; height: 16px; position: relative; z-index: 1; }
+
+    .logo .highlight { color: var(--accent); }
+
+    .nav-links { display: flex; gap: 2.2rem; list-style: none; align-items: center; }
+    .nav-links a {
+      color: var(--ink-muted); text-decoration: none; font-size: 0.85rem;
+      font-weight: 500; transition: color 0.2s; letter-spacing: -0.01em;
+    }
+    .nav-links a:hover { color: var(--ink); }
+
+    .nav-cta {
+      background: var(--ink) !important; color: var(--white) !important;
+      padding: 0.55rem 1.3rem; border-radius: 9px; font-weight: 600 !important;
+      transition: background 0.2s, transform 0.15s !important;
+    }
+    .nav-cta:hover { background: var(--ink-soft) !important; transform: translateY(-1px); }
+
+    /* ─── HERO ─── */
+    .hero {
+      min-height: 100vh; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; text-align: center;
+      padding: 8rem 5% 4rem; position: relative; overflow: hidden;
+    }
+
+    .hero-noise {
+      position: absolute; inset: 0; opacity: 0.025;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='512' height='512' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+      background-size: 256px 256px;
+    }
+
+    .hero-glow {
+      position: absolute; width: 600px; height: 600px;
+      border-radius: 50%; filter: blur(120px); opacity: 0.12;
+      animation: float 12s ease-in-out infinite;
+    }
+    .hero-glow-1 { top: -200px; left: -100px; background: var(--accent); }
+    .hero-glow-2 { bottom: -300px; right: -200px; background: #6366f1; opacity: 0.08; animation-delay: -6s; }
+
+    @keyframes float {
+      0%, 100% { transform: translate(0, 0); }
+      50% { transform: translate(30px, -20px); }
+    }
+
+    .hero-badge {
+      position: relative;
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: var(--white); border: 1px solid var(--border);
+      color: var(--ink-mid); font-size: 0.78rem; font-weight: 600;
+      padding: 0.4rem 1rem; border-radius: 999px; margin-bottom: 2.5rem;
+      box-shadow: var(--shadow-sm);
+      animation: fadeUp 0.7s ease both;
+    }
+
+    .badge-dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 8px rgba(0,194,110,0.5);
+      animation: pulse 2.5s ease infinite;
+    }
+    @keyframes pulse { 0%,100%{opacity:1; transform: scale(1)} 50%{opacity:0.5; transform: scale(0.85)} }
+
+    h1 {
+      position: relative;
+      font-size: clamp(2.8rem, 6vw, 5.2rem);
+      font-weight: 700; line-height: 1.05; letter-spacing: -0.045em;
+      color: var(--ink); max-width: 800px;
+      animation: fadeUp 0.7s 0.1s ease both;
+    }
+
+    h1 em {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-style: italic; font-weight: 400;
+      background: linear-gradient(135deg, var(--accent), #6366f1);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-sub {
+      position: relative;
+      font-size: clamp(1rem, 1.6vw, 1.1rem);
+      color: var(--ink-muted); max-width: 520px;
+      margin: 1.5rem auto 2.5rem; line-height: 1.75;
+      animation: fadeUp 0.7s 0.2s ease both;
+    }
+
+    .hero-actions {
+      position: relative; display: flex; gap: 0.8rem;
+      flex-wrap: wrap; justify-content: center;
+      animation: fadeUp 0.7s 0.3s ease both;
+    }
+
+    .btn-primary {
+      background: var(--ink); color: var(--white);
+      padding: 0.85rem 1.8rem; border-radius: 10px;
+      font-weight: 600; font-size: 0.9rem; text-decoration: none;
+      transition: all 0.2s; box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+      display: inline-flex; align-items: center; gap: 0.5rem;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(0,0,0,0.2); }
+    .btn-primary .arrow { transition: transform 0.2s; }
+    .btn-primary:hover .arrow { transform: translateX(3px); }
+
+    .btn-ghost {
+      background: transparent; color: var(--ink-mid);
+      padding: 0.85rem 1.8rem; border-radius: 10px;
+      font-weight: 600; font-size: 0.9rem; text-decoration: none;
+      border: 1.5px solid var(--border); transition: all 0.2s;
+    }
+    .btn-ghost:hover { border-color: var(--ink-faint); color: var(--ink); background: var(--white); }
+
+    .hero-stats {
+      position: relative; display: flex; margin-top: 5rem;
+      animation: fadeUp 0.7s 0.45s ease both;
+      background: var(--white); border-radius: 16px;
+      border: 1px solid var(--border); box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .stat { text-align: center; padding: 1.5rem 2.8rem; border-right: 1px solid var(--border); flex: 1; }
+    .stat:last-child { border-right: none; }
+    .stat-num { font-size: 1.8rem; font-weight: 700; color: var(--ink); letter-spacing: -0.04em; }
+    .stat-num .unit { font-size: 1rem; font-weight: 400; color: var(--ink-muted); }
+    .stat-label { font-size: 0.75rem; color: var(--ink-faint); margin-top: 0.2rem; font-weight: 500; letter-spacing: 0.02em; }
+
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* ─── TRUST BAR ─── */
+    .trust-bar {
+      background: var(--ink); padding: 1.25rem 5%;
+      display: flex; align-items: center; justify-content: center;
+      gap: 2.5rem; flex-wrap: wrap;
+    }
+    .trust-label { color: rgba(255,255,255,0.3); font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; }
+    .trust-items { display: flex; align-items: center; gap: 2rem; flex-wrap: wrap; justify-content: center; }
+    .trust-item {
+      color: rgba(255,255,255,0.5); font-size: 0.82rem; font-weight: 500;
+      display: flex; align-items: center; gap: 0.4rem;
+      transition: color 0.2s;
+    }
+    .trust-item:hover { color: rgba(255,255,255,0.8); }
+
+    /* ─── SECTION COMMONS ─── */
+    section { padding: 6rem 5%; }
+
+    .section-tag {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--accent); background: var(--accent-soft);
+      padding: 0.3rem 0.85rem; border-radius: 6px; margin-bottom: 1.25rem;
+    }
+
+    h2 {
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      font-weight: 700; letter-spacing: -0.04em; line-height: 1.1;
+      color: var(--ink); max-width: 640px;
+    }
+    h2 em {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-style: italic; font-weight: 400; color: var(--accent);
+    }
+
+    .section-sub { color: var(--ink-muted); font-size: 0.95rem; max-width: 480px; margin-top: 0.75rem; line-height: 1.75; }
+
+    /* ─── PROBLEMS ─── */
+    .problems { background: var(--ink); position: relative; overflow: hidden; }
+    .problems-bg {
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 60% 50% at 75% 50%, rgba(0,87,255,0.08) 0%, transparent 65%);
+    }
+    .problems h2 { color: var(--white); }
+    .problems .section-tag { color: #93bbff; background: rgba(0,87,255,0.12); }
+    .problems .section-sub { color: rgba(255,255,255,0.4); }
+
+    .problems-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 1px; margin-top: 3rem; position: relative;
+      background: rgba(255,255,255,0.06); border-radius: 18px; overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .problem-card {
+      background: rgba(255,255,255,0.02); padding: 2rem;
+      transition: background 0.3s;
+    }
+    .problem-card:hover { background: rgba(255,255,255,0.05); }
+
+    .problem-icon {
+      width: 44px; height: 44px; border-radius: 11px;
+      background: rgba(0,87,255,0.1); border: 1px solid rgba(0,87,255,0.15);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.15rem; margin-bottom: 1.25rem;
+    }
+
+    .problem-card h3 { font-size: 0.95rem; font-weight: 700; color: var(--white); margin-bottom: 0.5rem; letter-spacing: -0.02em; }
+    .problem-card p { color: rgba(255,255,255,0.4); font-size: 0.85rem; line-height: 1.7; }
+
+    /* ─── SERVICES ─── */
+    .services { background: var(--white); }
+    .services-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 3rem; flex-wrap: wrap; gap: 1.5rem; }
+
+    .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border); border-radius: 18px; overflow: hidden; border: 1px solid var(--border); }
+
+    .service-card {
+      background: var(--white); padding: 2.25rem;
+      transition: background 0.3s;
+    }
+    .service-card:hover { background: var(--bg); }
+
+    .service-icon {
+      width: 44px; height: 44px; border-radius: 11px;
+      background: var(--accent-soft); border: 1px solid rgba(0,87,255,0.1);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.15rem; margin-bottom: 1.25rem;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .service-card:hover .service-icon { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,87,255,0.1); }
+
+    .service-card h3 { font-size: 0.95rem; font-weight: 700; margin-bottom: 0.5rem; color: var(--ink); letter-spacing: -0.02em; }
+    .service-card p { color: var(--ink-muted); font-size: 0.85rem; line-height: 1.7; }
+
+    .service-tags { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 1.25rem; }
+    .tag {
+      font-size: 0.7rem; font-weight: 600; padding: 0.25rem 0.6rem;
+      border-radius: 5px; background: var(--bg); color: var(--ink-mid);
+      border: 1px solid var(--border);
+    }
+
+    /* ─── HOW IT WORKS ─── */
+    .how { background: var(--bg); }
+
+    .how-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; margin-top: 3rem; }
+
+    .steps { display: flex; flex-direction: column; }
+
+    .step { display: flex; gap: 1.5rem; padding: 1.75rem 0; border-bottom: 1px solid var(--border); align-items: flex-start; }
+    .step:first-child { padding-top: 0; }
+    .step:last-child { border-bottom: none; }
+
+    .step-num {
+      width: 38px; height: 38px; border-radius: 10px;
+      background: var(--ink); color: var(--white);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 0.85rem; flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .step h3 { font-size: 0.95rem; font-weight: 700; margin-bottom: 0.3rem; color: var(--ink); letter-spacing: -0.02em; }
+    .step p { color: var(--ink-muted); font-size: 0.85rem; line-height: 1.7; }
+
+    .how-visual {
+      background: var(--white); border: 1px solid var(--border);
+      border-radius: 18px; padding: 2.5rem;
+      box-shadow: var(--shadow-lg); position: relative; overflow: hidden;
+    }
+    .how-visual::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--accent), #6366f1, var(--emerald));
+    }
+
+    .how-visual-label { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--ink-faint); margin-bottom: 1.75rem; }
+
+    .timeline-item { display: flex; gap: 1rem; align-items: flex-start; margin-bottom: 1.5rem; }
+    .timeline-item:last-child { margin-bottom: 0; }
+
+    .tl-dot {
+      width: 10px; height: 10px; border-radius: 50%;
+      background: var(--accent); flex-shrink: 0; margin-top: 5px;
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .tl-connector { width: 2px; height: 16px; background: var(--border); margin-left: 4px; margin-top: -0.4rem; margin-bottom: 0.4rem; border-radius: 1px; }
+
+    .tl-week { font-size: 0.7rem; color: var(--accent); font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; }
+    .tl-event { font-size: 0.875rem; font-weight: 600; color: var(--ink); letter-spacing: -0.01em; }
+    .tl-detail { font-size: 0.78rem; color: var(--ink-muted); }
+
+    /* ─── WHY US ─── */
+    .why { background: var(--white); }
+
+    .why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; margin-top: 3rem; }
+
+    .why-list { display: flex; flex-direction: column; gap: 0.75rem; }
+
+    .why-item {
+      display: flex; gap: 1rem; align-items: flex-start;
+      padding: 1.25rem 1.5rem; border-radius: 14px;
+      border: 1px solid transparent; background: var(--bg);
+      transition: all 0.25s;
+    }
+    .why-item:hover { border-color: var(--border); box-shadow: var(--shadow); background: var(--white); }
+
+    .why-icon {
+      width: 38px; height: 38px; border-radius: 10px;
+      background: var(--white); border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem; flex-shrink: 0;
+    }
+
+    .why-item h4 { font-weight: 700; font-size: 0.9rem; margin-bottom: 0.2rem; color: var(--ink); letter-spacing: -0.02em; }
+    .why-item p { color: var(--ink-muted); font-size: 0.82rem; line-height: 1.65; }
+
+    .why-visual {
+      background: var(--ink); border-radius: 18px;
+      padding: 2.5rem; position: relative; overflow: hidden;
+    }
+    .why-visual::before {
+      content: ''; position: absolute; top: -120px; right: -120px;
+      width: 300px; height: 300px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(0,87,255,0.2), transparent 70%);
+    }
+
+    .why-visual-label { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: rgba(255,255,255,0.3); margin-bottom: 1.5rem; }
+
+    .metric-card {
+      background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 14px; padding: 1.25rem 1.5rem; margin-bottom: 0.75rem;
+    }
+    .metric-card:last-child { margin-bottom: 0; }
+
+    .metric-label { font-size: 0.75rem; color: rgba(255,255,255,0.35); margin-bottom: 0.4rem; font-weight: 500; }
+    .metric-value { font-size: 1.6rem; font-weight: 700; color: var(--white); letter-spacing: -0.04em; }
+    .metric-sub { font-size: 0.75rem; color: rgba(255,255,255,0.35); margin-top: 0.2rem; }
+
+    .metric-bar { height: 4px; background: rgba(255,255,255,0.06); border-radius: 2px; margin-top: 1rem; overflow: hidden; }
+    .metric-fill {
+      height: 100%; border-radius: 2px;
+      background: linear-gradient(90deg, var(--accent), #60a5fa);
+      animation: growBar 1.8s cubic-bezier(0.4, 0, 0.2, 1) both;
+      animation-play-state: paused;
+    }
+    .metric-fill.animate { animation-play-state: running; }
+    @keyframes growBar { from { width: 0 !important; } }
+
+    /* ─── PRICING ─── */
+    .pricing { background: var(--bg); }
+
+    .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 3rem; }
+
+    .pricing-card {
+      background: var(--white); border: 1px solid var(--border);
+      border-radius: 18px; padding: 2.25rem;
+      transition: transform 0.25s, box-shadow 0.25s; position: relative;
+    }
+    .pricing-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+
+    .pricing-card.featured { background: var(--ink); border-color: var(--ink); color: var(--white); }
+
+    .featured-badge {
+      position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+      background: var(--accent); color: var(--white);
+      font-size: 0.68rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+      padding: 0.3rem 0.9rem; border-radius: 6px; white-space: nowrap;
+    }
+
+    .pricing-plan { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--ink-faint); margin-bottom: 0.75rem; }
+    .featured .pricing-plan { color: rgba(255,255,255,0.4); }
+
+    .pricing-price { font-size: 2.5rem; font-weight: 700; letter-spacing: -0.05em; line-height: 1; color: var(--ink); }
+    .featured .pricing-price { color: var(--white); }
+    .pricing-price span { font-size: 0.9rem; font-weight: 400; color: var(--ink-faint); }
+    .featured .pricing-price span { color: rgba(255,255,255,0.4); }
+
+    .pricing-desc { font-size: 0.85rem; color: var(--ink-muted); margin: 0.75rem 0 1.75rem; line-height: 1.6; }
+    .featured .pricing-desc { color: rgba(255,255,255,0.5); }
+
+    .divider { height: 1px; background: var(--border); margin-bottom: 1.75rem; }
+    .featured .divider { background: rgba(255,255,255,0.1); }
+
+    .pricing-features { list-style: none; display: flex; flex-direction: column; gap: 0.7rem; margin-bottom: 2rem; }
+    .pricing-features li { font-size: 0.85rem; display: flex; gap: 0.65rem; align-items: flex-start; color: var(--ink-mid); }
+    .featured .pricing-features li { color: rgba(255,255,255,0.75); }
+
+    .check {
+      width: 18px; height: 18px; border-radius: 5px;
+      background: var(--emerald-soft); display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; color: var(--emerald); font-size: 0.6rem; font-weight: 800; margin-top: 2px;
+    }
+    .featured .check { background: rgba(0,194,110,0.15); color: #4ade80; }
+
+    .btn-plan {
+      width: 100%; padding: 0.85rem; border-radius: 10px;
+      font-weight: 600; font-size: 0.88rem; cursor: pointer;
+      text-align: center; border: none; text-decoration: none;
+      display: block; transition: all 0.2s; font-family: inherit;
+    }
+    .btn-plan-primary { background: var(--ink); color: var(--white); }
+    .btn-plan-primary:hover { background: var(--ink-soft); transform: translateY(-1px); }
+    .btn-plan-featured { background: var(--white); color: var(--ink); }
+    .btn-plan-featured:hover { background: var(--bg); }
+    .btn-plan-outline { background: transparent; color: var(--ink-mid); border: 1.5px solid var(--border); }
+    .btn-plan-outline:hover { border-color: var(--ink-faint); background: var(--bg); color: var(--ink); }
+
+    /* ─── TESTIMONIALS ─── */
+    .testimonials { background: var(--white); }
+
+    .testimonials-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 3rem; }
+
+    .testimonial {
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: 16px; padding: 2rem;
+      transition: box-shadow 0.25s, transform 0.25s;
+    }
+    .testimonial:hover { box-shadow: var(--shadow-lg); transform: translateY(-3px); }
+
+    .stars { color: #f59e0b; font-size: 0.8rem; margin-bottom: 1rem; letter-spacing: 2px; }
+    .testimonial-text { font-size: 0.88rem; line-height: 1.75; color: var(--ink-mid); margin-bottom: 1.5rem; }
+    .testimonial-author { display: flex; align-items: center; gap: 0.9rem; padding-top: 1.25rem; border-top: 1px solid var(--border); }
+
+    .author-avatar {
+      width: 40px; height: 40px; border-radius: 10px;
+      background: var(--ink); display: flex; align-items: center; justify-content: center;
+      font-weight: 600; font-size: 0.8rem; color: var(--white); flex-shrink: 0;
+    }
+
+    .author-name { font-weight: 700; font-size: 0.85rem; color: var(--ink); letter-spacing: -0.01em; }
+    .author-title { font-size: 0.75rem; color: var(--ink-faint); margin-top: 0.1rem; }
+
+    /* ─── CTA ─── */
+    .cta-section {
+      background: var(--ink); text-align: center; position: relative; overflow: hidden;
+    }
+
+    .cta-bg {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 50% 70% at 20% 50%, rgba(0,87,255,0.12) 0%, transparent 60%),
+        radial-gradient(ellipse 40% 60% at 85% 50%, rgba(99,102,241,0.08) 0%, transparent 60%);
+    }
+
+    .cta-section h2 { color: var(--white); margin: 0 auto 1rem; position: relative; }
+    .cta-section h2 em { color: #60a5fa; }
+    .cta-section p { color: rgba(255,255,255,0.45); max-width: 480px; margin: 0 auto 2.5rem; line-height: 1.75; font-size: 0.95rem; position: relative; }
+
+    .cta-actions { display: flex; gap: 0.8rem; justify-content: center; flex-wrap: wrap; position: relative; }
+
+    .btn-cta-primary {
+      background: var(--white); color: var(--ink);
+      padding: 0.85rem 1.8rem; border-radius: 10px;
+      font-weight: 600; font-size: 0.9rem; text-decoration: none;
+      transition: all 0.2s; display: inline-flex; align-items: center; gap: 0.5rem;
+    }
+    .btn-cta-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(0,0,0,0.3); }
+
+    .btn-cta-outline {
+      background: transparent; color: rgba(255,255,255,0.7);
+      padding: 0.85rem 1.8rem; border-radius: 10px;
+      font-weight: 600; font-size: 0.9rem; text-decoration: none;
+      border: 1.5px solid rgba(255,255,255,0.15); transition: all 0.2s;
+    }
+    .btn-cta-outline:hover { background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.25); }
+
+    /* ─── CONTACT ─── */
+    .contact { background: var(--bg); }
+
+    .contact-wrapper { display: grid; grid-template-columns: 5fr 7fr; gap: 5rem; align-items: start; margin-top: 3rem; }
+
+    .contact-info h3 { font-size: 1.3rem; font-weight: 700; letter-spacing: -0.03em; color: var(--ink); margin-bottom: 0.75rem; }
+    .contact-info > p { color: var(--ink-muted); line-height: 1.75; margin-bottom: 2rem; font-size: 0.9rem; }
+
+    .contact-details { display: flex; flex-direction: column; gap: 0.75rem; }
+
+    .contact-detail { display: flex; align-items: center; gap: 0.75rem; color: var(--ink-mid); font-size: 0.85rem; }
+
+    .contact-detail-icon {
+      width: 34px; height: 34px; border-radius: 9px;
+      background: var(--white); border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.9rem; flex-shrink: 0;
+    }
+
+    .contact-form {
+      background: var(--white); border: 1px solid var(--border);
+      border-radius: 18px; padding: 2.5rem;
+      box-shadow: var(--shadow);
+    }
+
+    .contact-form h4 { font-weight: 700; font-size: 1.05rem; color: var(--ink); margin-bottom: 0.3rem; letter-spacing: -0.02em; }
+    .contact-form > p { color: var(--ink-muted); font-size: 0.82rem; margin-bottom: 1.75rem; }
+
+    form { display: flex; flex-direction: column; gap: 0.9rem; }
+
+    label { font-size: 0.78rem; font-weight: 600; color: var(--ink-mid); display: block; margin-bottom: 0.3rem; }
+
+    input, textarea, select {
+      width: 100%; background: var(--bg);
+      border: 1.5px solid var(--border); border-radius: 10px;
+      padding: 0.75rem 1rem; color: var(--ink);
+      font-family: 'DM Sans', sans-serif; font-size: 0.85rem;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      resize: vertical; appearance: none;
+    }
+
+    input::placeholder, textarea::placeholder { color: var(--ink-faint); }
+    input:focus, textarea:focus, select:focus {
+      outline: none; border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-glow); background: var(--white);
+    }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; }
+
+    /* ─── FOOTER ─── */
+    footer { background: var(--ink); padding: 3rem 5%; }
+
+    .footer-top {
+      display: flex; align-items: flex-start; justify-content: space-between;
+      flex-wrap: wrap; gap: 2rem;
+      padding-bottom: 2rem; border-bottom: 1px solid rgba(255,255,255,0.06); margin-bottom: 2rem;
+    }
+
+    .footer-brand .logo { color: var(--white); }
+    .footer-brand .logo .highlight { color: #60a5fa; }
+    .footer-brand p { color: rgba(255,255,255,0.35); font-size: 0.82rem; margin-top: 0.75rem; max-width: 260px; line-height: 1.65; }
+
+    .footer-links-group h5 { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: rgba(255,255,255,0.25); margin-bottom: 1rem; }
+    .footer-links-group ul { list-style: none; display: flex; flex-direction: column; gap: 0.55rem; }
+    .footer-links-group a { color: rgba(255,255,255,0.45); font-size: 0.85rem; text-decoration: none; transition: color 0.2s; }
+    .footer-links-group a:hover { color: rgba(255,255,255,0.85); }
+
+    .footer-bottom { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+    .footer-copy { color: rgba(255,255,255,0.2); font-size: 0.78rem; }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 1100px) {
+      .problems-grid { grid-template-columns: repeat(2, 1fr); }
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 900px) {
+      .nav-links { display: none; }
+      .why-grid, .contact-wrapper, .how-inner { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .pricing-grid, .testimonials-grid { grid-template-columns: 1fr; }
+      .problems-grid { grid-template-columns: 1fr; border-radius: 14px; }
+      .services-grid { grid-template-columns: 1fr; }
+      .hero-stats { flex-direction: column; }
+      .stat { border-right: none; border-bottom: 1px solid var(--border); }
+      .stat:last-child { border-bottom: none; }
+      .services-header { flex-direction: column; }
+      .footer-top { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="logo" href="#">
+    <div class="logo-mark">
+      <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M4 8h8M8 4v8M3 3l10 10M13 3L3 13" stroke="white" stroke-width="1.5" stroke-linecap="round" opacity="0.9"/>
+      </svg>
+    </div>
+    Clear<span class="highlight">Cost</span> AI
+  </a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#how">Process</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#testimonials">Clients</a></li>
+    <li><a href="#contact" class="nav-cta">Free Consultation</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-noise"></div>
+  <div class="hero-glow hero-glow-1"></div>
+  <div class="hero-glow hero-glow-2"></div>
+  <div class="hero-badge"><div class="badge-dot"></div> AI Consulting for Indian Businesses</div>
+  <h1>Cut costs with<br/><em>intelligent</em> AI solutions</h1>
+  <p class="hero-sub">We help SMBs across India implement practical, affordable AI — reducing costs, automating workflows, and building a real competitive edge.</p>
+  <div class="hero-actions">
+    <a href="#contact" class="btn-primary">Book a Free Consultation <span class="arrow">→</span></a>
+    <a href="#services" class="btn-ghost">Explore Services</a>
+  </div>
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-num">40<span class="unit">%</span></div><div class="stat-label">Avg. Cost Reduction</div></div>
+    <div class="stat"><div class="stat-num">30 <span class="unit">days</span></div><div class="stat-label">To See Results</div></div>
+    <div class="stat"><div class="stat-num">100<span class="unit">+</span></div><div class="stat-label">SMBs Served</div></div>
+    <div class="stat"><div class="stat-num">₹0</div><div class="stat-label">Upfront Setup Cost</div></div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="trust-label">Trusted across industries</div>
+  <div class="trust-items">
+    <div class="trust-item">🛍️ Retail</div>
+    <div class="trust-item">🏥 Healthcare</div>
+    <div class="trust-item">🍽️ Food & Beverage</div>
+    <div class="trust-item">🏭 Manufacturing</div>
+    <div class="trust-item">📚 Education</div>
+    <div class="trust-item">🏠 Real Estate</div>
+  </div>
+</div>
+
+<!-- PROBLEMS -->
+<section class="problems">
+  <div class="problems-bg"></div>
+  <div class="section-tag">The Challenge</div>
+  <h2>Sound Like Your Business?</h2>
+  <p class="section-sub">Indian SMBs face unique challenges. We understand them — and we have practical AI solutions built around them.</p>
+  <div class="problems-grid">
+    <div class="problem-card">
+      <div class="problem-icon">💸</div>
+      <h3>Rising Operational Costs</h3>
+      <p>Paying staff for repetitive, low-value tasks that AI can handle for a fraction of the cost. Your team's time is worth more.</p>
+    </div>
+    <div class="problem-card">
+      <div class="problem-icon">🐢</div>
+      <h3>Slow Customer Response</h3>
+      <p>Customers expect instant replies. Competitors with AI chatbots win sales in seconds while your team is still typing.</p>
+    </div>
+    <div class="problem-card">
+      <div class="problem-icon">📊</div>
+      <h3>Data Sitting Unused</h3>
+      <p>Your business generates valuable data every day. Without AI, it's invisible — a goldmine you're walking right past.</p>
+    </div>
+    <div class="problem-card">
+      <div class="problem-icon">🔐</div>
+      <h3>AI Feels Out of Reach</h3>
+      <p>Enterprise AI is complex and expensive. We exist to change that — making powerful AI accessible for every Indian SMB.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="services">
+  <div class="services-header">
+    <div>
+      <div class="section-tag">Our Services</div>
+      <h2>AI built around your <em>business</em></h2>
+    </div>
+    <a href="#contact" class="btn-ghost">Get a Custom Plan →</a>
+  </div>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon">🔍</div>
+      <h3>AI Strategy & Audit</h3>
+      <p>We analyse your operations end-to-end and deliver a precise roadmap showing exactly where AI will cut costs and drive growth.</p>
+      <div class="service-tags"><span class="tag">Process Analysis</span><span class="tag">ROI Mapping</span><span class="tag">Roadmap</span></div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">💬</div>
+      <h3>Customer Service Automation</h3>
+      <p>Deploy intelligent chatbots on WhatsApp, your website, and phone — in Hindi, English, or your regional language. Available 24/7.</p>
+      <div class="service-tags"><span class="tag">WhatsApp Bot</span><span class="tag">Multilingual</span><span class="tag">24/7</span></div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">⚙️</div>
+      <h3>Process Automation</h3>
+      <p>Automate GST invoicing, inventory, HR tasks, and reporting. Free your team from manual work so they focus on what matters.</p>
+      <div class="service-tags"><span class="tag">GST & Invoicing</span><span class="tag">HR Automation</span><span class="tag">Inventory</span></div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">📣</div>
+      <h3>AI-Powered Marketing</h3>
+      <p>Generate content, automate campaigns, personalise emails, and target customers with data-driven precision at lower cost.</p>
+      <div class="service-tags"><span class="tag">Content AI</span><span class="tag">Email Campaigns</span><span class="tag">Ad Targeting</span></div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">📈</div>
+      <h3>Analytics & Intelligence</h3>
+      <p>Turn raw data into live dashboards and forecasts. Make faster, smarter decisions based on what your numbers actually mean.</p>
+      <div class="service-tags"><span class="tag">Dashboards</span><span class="tag">Forecasting</span><span class="tag">Insights</span></div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🎓</div>
+      <h3>AI Training & Upskilling</h3>
+      <p>Hands-on workshops in Hindi and English to get your team AI-confident, tailored to your industry and existing tools.</p>
+      <div class="service-tags"><span class="tag">Workshops</span><span class="tag">Hindi Support</span><span class="tag">Coaching</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how" id="how">
+  <div class="section-tag">Our Process</div>
+  <h2>From first call to<br/><em>measurable results</em></h2>
+  <div class="how-inner">
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">01</div>
+        <div><h3>Free Consultation</h3><p>A no-pressure 30-minute call to understand your business, goals, and challenges. Plain language — no jargon.</p></div>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <div><h3>Custom AI Roadmap</h3><p>We map out which AI tools and automations will deliver the highest ROI for your specific business in priority order.</p></div>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <div><h3>Build & Integrate</h3><p>Our team implements the solution into your existing systems quickly and cleanly. Minimal disruption to operations.</p></div>
+      </div>
+      <div class="step">
+        <div class="step-num">04</div>
+        <div><h3>Ongoing Support & Growth</h3><p>We monitor performance, refine continuously, and scale your AI capabilities as your business grows.</p></div>
+      </div>
+    </div>
+    <div class="how-visual">
+      <div class="how-visual-label">Typical Project Timeline</div>
+      <div class="timeline-item">
+        <div><div class="tl-dot"></div></div>
+        <div><div class="tl-week">Day 1</div><div class="tl-event">Free Consultation Call</div><div class="tl-detail">30-min discovery session with your team</div></div>
+      </div>
+      <div class="tl-connector"></div>
+      <div class="timeline-item">
+        <div><div class="tl-dot"></div></div>
+        <div><div class="tl-week">Day 3–5</div><div class="tl-event">AI Audit & Roadmap Delivered</div><div class="tl-detail">Prioritised plan with expected ROI per initiative</div></div>
+      </div>
+      <div class="tl-connector"></div>
+      <div class="timeline-item">
+        <div><div class="tl-dot"></div></div>
+        <div><div class="tl-week">Week 2–3</div><div class="tl-event">Build & Integration Phase</div><div class="tl-detail">First automation live and tested with your team</div></div>
+      </div>
+      <div class="tl-connector"></div>
+      <div class="timeline-item">
+        <div><div class="tl-dot"></div></div>
+        <div><div class="tl-week">Month 1</div><div class="tl-event">First Results Visible</div><div class="tl-detail">Cost savings, time freed, performance dashboard live</div></div>
+      </div>
+      <div class="tl-connector"></div>
+      <div class="timeline-item">
+        <div><div class="tl-dot"></div></div>
+        <div><div class="tl-week">Ongoing</div><div class="tl-event">Continuous Optimisation</div><div class="tl-detail">Monthly reviews, new automations, scaling</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="why" id="why">
+  <div class="section-tag">Why ClearCost AI</div>
+  <h2>Built for <em>India</em>, built for SMBs</h2>
+  <div class="why-grid">
+    <div class="why-list">
+      <div class="why-item">
+        <div class="why-icon">🇮🇳</div>
+        <div><h4>India-First Expertise</h4><p>We understand GST, UPI, regional languages, and the real constraints of running a business in India.</p></div>
+      </div>
+      <div class="why-item">
+        <div class="why-icon">💰</div>
+        <div><h4>SMB-Friendly Pricing</h4><p>Transparent, rupee-denominated plans. No enterprise contracts, no hidden fees, no surprise bills.</p></div>
+      </div>
+      <div class="why-item">
+        <div class="why-icon">⚡</div>
+        <div><h4>Results in 30 Days</h4><p>We move fast. You'll see measurable results within the first month — not after a year-long transformation.</p></div>
+      </div>
+      <div class="why-item">
+        <div class="why-icon">🗣️</div>
+        <div><h4>Hindi + English Support</h4><p>Our full team works fluently in both Hindi and English. Your team and customers are always comfortable.</p></div>
+      </div>
+      <div class="why-item">
+        <div class="why-icon">🎯</div>
+        <div><h4>Free Pilot Project</h4><p>Qualifying businesses get a 2-week free pilot so you can see real results before committing to any plan.</p></div>
+      </div>
+    </div>
+    <div class="why-visual">
+      <div class="why-visual-label">Typical Client Results</div>
+      <div class="metric-card">
+        <div class="metric-label">Customer support cost reduction (WhatsApp Bot)</div>
+        <div class="metric-value">₹2.4L / year saved</div>
+        <div class="metric-sub">80% of queries handled automatically</div>
+        <div class="metric-bar"><div class="metric-fill" style="width:80%"></div></div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Time freed from GST invoicing automation</div>
+        <div class="metric-value">60 hrs / month</div>
+        <div class="metric-sub">Compliant invoices generated automatically</div>
+        <div class="metric-bar"><div class="metric-fill" style="width:65%"></div></div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Marketing ROI with AI personalisation</div>
+        <div class="metric-value">3.2× conversions</div>
+        <div class="metric-sub">AI-targeted campaigns vs. generic outreach</div>
+        <div class="metric-bar"><div class="metric-fill" style="width:72%"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing" id="pricing">
+  <div class="section-tag">Pricing</div>
+  <h2>Clear plans,<br/><em>no surprises</em></h2>
+  <p class="section-sub">All plans include onboarding support. Start with our free consultation to find the right fit.</p>
+  <div class="pricing-grid">
+    <div class="pricing-card">
+      <div class="pricing-plan">Starter</div>
+      <div class="pricing-price">₹14,999 <span>/month</span></div>
+      <div class="pricing-desc">For businesses beginning their AI journey with one key automation.</div>
+      <div class="divider"></div>
+      <ul class="pricing-features">
+        <li><div class="check">✓</div> AI Strategy Audit</li>
+        <li><div class="check">✓</div> 1 Automation Workflow</li>
+        <li><div class="check">✓</div> WhatsApp Chatbot Setup</li>
+        <li><div class="check">✓</div> Monthly Performance Report</li>
+        <li><div class="check">✓</div> Email Support (Hindi + English)</li>
+      </ul>
+      <a href="#contact" class="btn-plan btn-plan-outline">Get Started</a>
+    </div>
+    <div class="pricing-card featured">
+      <div class="featured-badge">Most Popular</div>
+      <div class="pricing-plan">Growth</div>
+      <div class="pricing-price">₹34,999 <span>/month</span></div>
+      <div class="pricing-desc">For growing businesses ready to scale operations with AI.</div>
+      <div class="divider"></div>
+      <ul class="pricing-features">
+        <li><div class="check">✓</div> Everything in Starter</li>
+        <li><div class="check">✓</div> 5 Automation Workflows</li>
+        <li><div class="check">✓</div> AI Marketing & Content Tools</li>
+        <li><div class="check">✓</div> Live Analytics Dashboard</li>
+        <li><div class="check">✓</div> Priority Support</li>
+        <li><div class="check">✓</div> Monthly Strategy Call</li>
+      </ul>
+      <a href="#contact" class="btn-plan btn-plan-featured">Start Free Trial</a>
+    </div>
+    <div class="pricing-card">
+      <div class="pricing-plan">Enterprise</div>
+      <div class="pricing-price">Custom</div>
+      <div class="pricing-desc">For businesses with complex needs, larger teams, or custom AI model requirements.</div>
+      <div class="divider"></div>
+      <ul class="pricing-features">
+        <li><div class="check">✓</div> Everything in Growth</li>
+        <li><div class="check">✓</div> Unlimited Automations</li>
+        <li><div class="check">✓</div> Custom AI Model Training</li>
+        <li><div class="check">✓</div> Dedicated Account Manager</li>
+        <li><div class="check">✓</div> On-site Training Sessions</li>
+        <li><div class="check">✓</div> SLA-backed Priority Support</li>
+      </ul>
+      <a href="#contact" class="btn-plan btn-plan-outline">Contact Us</a>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="testimonials">
+  <div class="section-tag">Client Stories</div>
+  <h2>Businesses that <em>made the shift</em></h2>
+  <div class="testimonials-grid">
+    <div class="testimonial">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">ClearCost AI set up a WhatsApp bot for our textile business in under 3 weeks. We now handle 5× more customer queries without extra headcount. Clear ROI from month one.</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">RG</div>
+        <div><div class="author-name">Ramesh Gupta</div><div class="author-title">Owner, Gupta Textiles · Surat</div></div>
+      </div>
+    </div>
+    <div class="testimonial">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">We were spending 40 hours a month on manual GST invoicing. ClearCost AI automated the entire workflow. That time now goes into growing our bakery chain instead.</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">PS</div>
+        <div><div class="author-name">Priya Sharma</div><div class="author-title">Co-founder, FreshBakes · Pune</div></div>
+      </div>
+    </div>
+    <div class="testimonial">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">As a small clinic, we thought AI was out of our budget. ClearCost AI proved us wrong. Appointment management and patient follow-ups are now fully automated.</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">AM</div>
+        <div><div class="author-name">Dr. Anand Mehta</div><div class="author-title">Director, Mehta Polyclinic · Ahmedabad</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-bg"></div>
+  <div class="section-tag" style="color:rgba(255,255,255,0.45);background:rgba(255,255,255,0.06);">Get Started</div>
+  <h2>Ready to put AI to work<br/>for your <em>business</em>?</h2>
+  <p>Book a free 30-minute consultation. No commitment, no pressure — just honest advice on what AI can do for you.</p>
+  <div class="cta-actions">
+    <a href="#contact" class="btn-cta-primary">Book Free Consultation <span>→</span></a>
+    <a href="https://wa.me/919876543210" class="btn-cta-outline">💬 WhatsApp Us</a>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="section-tag">Contact Us</div>
+  <h2>Let's talk about your <em>business</em></h2>
+  <div class="contact-wrapper">
+    <div class="contact-info">
+      <h3>We'd love to hear from you</h3>
+      <p>Whether you have a specific challenge or just want to explore what's possible, our first consultation is always free — and always in plain English (or Hindi).</p>
+      <div class="contact-details">
+        <div class="contact-detail"><div class="contact-detail-icon">📧</div> hello@clearcostai.in</div>
+        <div class="contact-detail"><div class="contact-detail-icon">📱</div> +91 98765 43210</div>
+        <div class="contact-detail"><div class="contact-detail-icon">💬</div> WhatsApp: +91 98765 43210</div>
+        <div class="contact-detail"><div class="contact-detail-icon">🕐</div> Mon–Sat, 9am–7pm IST</div>
+        <div class="contact-detail"><div class="contact-detail-icon">🇮🇳</div> Serving businesses across India</div>
+      </div>
+    </div>
+    <div class="contact-form">
+      <h4>Book Your Free Consultation</h4>
+      <p>We'll respond within 24 hours — usually much faster.</p>
+      <form onsubmit="handleSubmit(event)">
+        <div class="form-row">
+          <div><label>Your Name *</label><input type="text" placeholder="Arun Sharma" required /></div>
+          <div><label>Business Name *</label><input type="text" placeholder="Sharma & Sons Pvt. Ltd." required /></div>
+        </div>
+        <div class="form-row">
+          <div><label>Email Address *</label><input type="email" placeholder="arun@business.in" required /></div>
+          <div><label>Phone / WhatsApp *</label><input type="tel" placeholder="+91 98765 43210" required /></div>
+        </div>
+        <div>
+          <label>Your Industry</label>
+          <select>
+            <option value="" disabled selected>Select your industry</option>
+            <option>Retail / E-commerce</option>
+            <option>Food & Beverage</option>
+            <option>Healthcare / Clinic</option>
+            <option>Manufacturing</option>
+            <option>Education / EdTech</option>
+            <option>Real Estate</option>
+            <option>Professional Services</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div>
+          <label>What are you most interested in?</label>
+          <select>
+            <option value="" disabled selected>Select a service</option>
+            <option>AI Strategy & Audit</option>
+            <option>Customer Service Automation</option>
+            <option>Process Automation</option>
+            <option>AI Marketing</option>
+            <option>Analytics & Data</option>
+            <option>Not Sure – Just Exploring</option>
+          </select>
+        </div>
+        <div>
+          <label>Tell us about your challenge</label>
+          <textarea rows="3" placeholder="Briefly describe your biggest operational challenge or what you'd like AI to help with..."></textarea>
+        </div>
+        <button type="submit" class="btn-plan btn-plan-primary" style="cursor:pointer;margin-top:0.25rem">Send Message & Book Free Call →</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="logo" style="color:white">
+        <div class="logo-mark">
+          <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 8h8M8 4v8M3 3l10 10M13 3L3 13" stroke="white" stroke-width="1.5" stroke-linecap="round" opacity="0.9"/>
+          </svg>
+        </div>
+        Clear<span class="highlight">Cost</span> AI
+      </div>
+      <p>AI consulting built for Indian small and medium businesses. Practical, affordable, and India-first.</p>
+    </div>
+    <div class="footer-links-group">
+      <h5>Services</h5>
+      <ul>
+        <li><a href="#services">AI Strategy & Audit</a></li>
+        <li><a href="#services">Process Automation</a></li>
+        <li><a href="#services">Customer Chatbots</a></li>
+        <li><a href="#services">AI Marketing</a></li>
+      </ul>
+    </div>
+    <div class="footer-links-group">
+      <h5>Company</h5>
+      <ul>
+        <li><a href="#how">How It Works</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#testimonials">Clients</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-links-group">
+      <h5>Contact</h5>
+      <ul>
+        <li><a href="mailto:hello@clearcostai.in">hello@clearcostai.in</a></li>
+        <li><a href="tel:+919876543210">+91 98765 43210</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms of Service</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2025 ClearCost AI. All rights reserved. Made with ❤️ in India 🇮🇳</div>
+    <div class="footer-copy">AI Consulting for Indian Businesses</div>
+  </div>
+</footer>
+
+<script>
+  function handleSubmit(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('button[type="submit"]');
+    btn.textContent = '✓ Message Sent! We\'ll be in touch within 24 hours.';
+    btn.style.background = '#00c26e';
+    btn.disabled = true;
+  }
+
+  // Metric bar animation
+  const barObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.querySelectorAll('.metric-fill').forEach(el => el.classList.add('animate'));
+      }
+    });
+  }, { threshold: 0.3 });
+  document.querySelectorAll('.why-visual').forEach(el => barObserver.observe(el));
+
+  // Scroll reveal
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.08 });
+
+  document.querySelectorAll('.problem-card, .service-card, .testimonial, .pricing-card, .why-item, .step, .timeline-item').forEach((el, i) => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(16px)';
+    el.style.transition = `opacity 0.5s ${(i % 6) * 0.06}s ease, transform 0.5s ${(i % 6) * 0.06}s ease`;
+    revealObserver.observe(el);
+  });
+</script>
+</body>
+</html>
